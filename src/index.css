@@ -1,0 +1,149 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --accent-blue: #2563eb;
+  --border-color: #e9ecef;
+}
+
+[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --text-color: #f8f9fa;
+  --sidebar-bg: #1e293b;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden; 
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  width: 250px;
+  height: 100vh;
+  transition: width 0.3s ease, transform 0.3s ease;
+  z-index: 1050;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 80px; 
+}
+
+.nav-link-custom {
+  color: var(--text-color);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  background-color: var(--accent-blue);
+  color: white !important;
+}
+
+.icon-container {
+  min-width: 24px;
+  display: flex;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.sidebar.collapsed .icon-container {
+  margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link-custom {
+  justify-content: center;
+}
+
+/* Main Content Styling */
+.main-content {
+  width: calc(100% - 250px);
+  transition: width 0.3s ease;
+  background-color: var(--bg-color);
+}
+
+.main-content.expanded {
+  width: calc(100% - 80px);
+}
+
+.page-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh - 60px);
+}
+
+/* Kanban Board Magic Scroll */
+.kanban-board-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 15px;
+}
+
+.kanban-board-inner {
+  display: inline-flex;
+  gap: 1.5rem;
+  min-width: max-content; 
+  height: 100%;
+}
+
+.kanban-column {
+  background-color: rgba(0,0,0,0.02);
+  border-radius: 10px;
+  padding: 15px;
+  width: 320px; 
+}
+
+[data-theme='dark'] .kanban-column {
+  background-color: rgba(255,255,255,0.02);
+}
+
+.custom-card {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.mobile-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1040;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .main-content, .main-content.expanded {
+    width: 100%;
+  }
+}
+
+::-webkit-scrollbar { width: 6px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #475569; }
